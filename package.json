@@ -1,0 +1,67 @@
+{
+  "name": "book-progress",
+  "displayName": "Book Progress",
+  "description": "Misst den Fortschritt eines Buchprojekts anhand der aktiven Markdown-Datei (Wörter, Zeichen, Seiten).",
+  "version": "0.1.0",
+  "publisher": "martinmuzatko",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "book",
+    "writing",
+    "markdown",
+    "word count",
+    "progress"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Book Progress",
+      "properties": {
+        "bookProgress.wordsPerPage": {
+          "type": "number",
+          "default": 400,
+          "minimum": 1,
+          "description": "Anzahl Wörter, die einer Buchseite entsprechen."
+        },
+        "bookProgress.targetPages": {
+          "type": "number",
+          "default": 300,
+          "minimum": 1,
+          "description": "Zielseitenanzahl für das Buchprojekt. Die Zielwortanzahl ergibt sich daraus als targetPages × wordsPerPage."
+        },
+        "bookProgress.progressBarWidth": {
+          "type": "number",
+          "default": 10,
+          "minimum": 5,
+          "maximum": 30,
+          "description": "Breite der Statusbar-Progress-Bar in Zeichen."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "bookProgress.openSettings",
+        "title": "Book Progress: Einstellungen öffnen"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}
